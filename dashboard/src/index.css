@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --font-display: "Fraunces", "Times New Roman", serif;
+    --font-sans: "Space Grotesk", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --ink: #101828;
+    --muted: #4b5563;
+    --accent: #0f766e;
+    --accent-strong: #0b4f46;
+    --accent-warm: #f97316;
+    --accent-cool: #0ea5e9;
+    --surface: #ffffff;
+    --surface-soft: #f8f4ec;
+    --surface-strong: #fefbf4;
+    --stroke: #e5e0d6;
+  }
+
+  html,
+  body {
+    min-height: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background-color: #f7f3ec;
+    background-image:
+      radial-gradient(900px circle at 8% -10%, rgba(15, 118, 110, 0.18), transparent 55%),
+      radial-gradient(700px circle at 92% 10%, rgba(249, 115, 22, 0.2), transparent 55%),
+      linear-gradient(120deg, #f8f4ec 0%, #edf6f3 45%, #f8f4ec 100%);
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: rgba(15, 118, 110, 0.18);
+  }
+}
+
+@layer components {
+  .panel {
+    border-radius: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    background: rgba(255, 255, 255, 0.86);
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+    backdrop-filter: blur(16px);
+  }
+
+  .panel-strong {
+    border-radius: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 26px 70px rgba(15, 23, 42, 0.14);
+  }
+
+  .eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .tag-success {
+    background: rgba(16, 185, 129, 0.15);
+    color: #047857;
+  }
+
+  .tag-failure {
+    background: rgba(248, 113, 113, 0.18);
+    color: #b91c1c;
+  }
+
+  .tag-pending {
+    background: rgba(14, 165, 233, 0.15);
+    color: #0369a1;
+  }
+
+  .metric-card {
+    border-radius: 1.1rem;
+    padding: 1rem 1.2rem;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+  }
+
+  .soft-grid {
+    background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+}
